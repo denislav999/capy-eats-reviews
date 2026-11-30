@@ -76,6 +76,13 @@ public class ReviewService {
         log.info("Deleted review {} for kitchen {}", reviewId, kitchenId);
     }
 
+    @Transactional(readOnly = true)
+    public List<ReviewResponse> getReviewsByAuthor(UUID authorId) {
+        return reviewRepository.findAllByAuthorIdOrderByCreatedAtDesc(authorId)
+                .stream()
+                .map(this::toResponse)
+                .toList();
+    }
     private ReviewResponse toResponse(Review review) {
         return new ReviewResponse(
                 review.getId(),

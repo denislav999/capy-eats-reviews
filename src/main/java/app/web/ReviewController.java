@@ -61,4 +61,11 @@ public class ReviewController {
     ) {
         reviewService.deleteReviewByKitchen(kitchenId, reviewId);
     }
+
+    @GetMapping("/users/{authorId}/reviews")
+    public List<ReviewResponse> getReviewsByAuthor(
+            @PathVariable("authorId") UUID authorId
+    ) {
+        return reviewService.getReviewsByAuthor(authorId);
+    }
 }
