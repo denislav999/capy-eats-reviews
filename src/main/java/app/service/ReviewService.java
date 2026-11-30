@@ -1,9 +1,11 @@
 package app.service;
 
+import app.exception.ReviewNotFoundException;
 import app.web.dto.CreateReviewRequest;
 import app.web.dto.ReviewResponse;
 import app.model.Review;
 import app.repository.ReviewRepository;
+import app.web.dto.UpdateReviewRequest;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -40,6 +42,21 @@ public class ReviewService {
                 .stream()
                 .map(this::toResponse)
                 .toList();
+    }
+
+    @Transactional
+    public ReviewResponse updateReview(UUID authorId, UUID reviewId, UpdateReviewRequest request) {
+        Review review = reviewRepository.findByIdAndAuthorId(reviewId, authorId)
+                .orElseThrow(() -> new ReviewNotFoundException(reviewId));
+
+        String comment = request.comment();
+        review.edit(
+                request.rating(),
+                comment == null || comment.isBlank() ? null : comment.strip()
+        );
+
+        log.info("Updated review {}", reviewId);
+        return toResponse(review);
     }
 
     private ReviewResponse toResponse(Review review) {
