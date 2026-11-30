@@ -58,6 +58,23 @@ public class ReviewService {
         log.info("Updated review {}", reviewId);
         return toResponse(review);
     }
+    @Transactional
+    public void deleteReviewByAuthor(UUID authorId, UUID reviewId) {
+        Review review = reviewRepository.findByIdAndAuthorId(reviewId, authorId)
+                .orElseThrow(() -> new ReviewNotFoundException(reviewId));
+
+        reviewRepository.delete(review);
+        log.info("Deleted review {} by its author", reviewId);
+    }
+
+    @Transactional
+    public void deleteReviewByKitchen(UUID kitchenId, UUID reviewId) {
+        Review review = reviewRepository.findByIdAndKitchenId(reviewId, kitchenId)
+                .orElseThrow(() -> new ReviewNotFoundException(reviewId));
+
+        reviewRepository.delete(review);
+        log.info("Deleted review {} for kitchen {}", reviewId, kitchenId);
+    }
 
     private ReviewResponse toResponse(Review review) {
         return new ReviewResponse(
@@ -70,4 +87,5 @@ public class ReviewService {
                 review.getUpdatedAt()
         );
     }
+
 }

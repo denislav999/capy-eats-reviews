@@ -13,4 +13,6 @@ public interface ReviewRepository extends JpaRepository<Review, UUID> {
     List<Review> findAllByKitchenIdOrderByCreatedAtDesc(UUID kitchenId);
 
     Optional<Review> findByIdAndAuthorId(UUID reviewId, UUID authorId);
+
+    Optional<Review> findByIdAndKitchenId(UUID reviewId, UUID kitchenId);
 }

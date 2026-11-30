@@ -8,13 +8,7 @@ import app.web.dto.UpdateReviewRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.ResponseStatus;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.UUID;
@@ -48,5 +42,23 @@ public class ReviewController {
             @Valid @RequestBody UpdateReviewRequest request
     ) {
         return reviewService.updateReview(authorId, reviewId, request);
+    }
+
+    @DeleteMapping("/users/{authorId}/reviews/{reviewId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteReviewByAuthor(
+            @PathVariable("authorId") UUID authorId,
+            @PathVariable("reviewId") UUID reviewId
+    ) {
+        reviewService.deleteReviewByAuthor(authorId, reviewId);
+    }
+
+    @DeleteMapping("/kitchens/{kitchenId}/reviews/{reviewId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteReviewByKitchen(
+            @PathVariable("kitchenId") UUID kitchenId,
+            @PathVariable("reviewId") UUID reviewId
+    ) {
+        reviewService.deleteReviewByKitchen(kitchenId, reviewId);
     }
 }
