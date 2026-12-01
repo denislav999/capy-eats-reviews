@@ -39,3 +39,7 @@ The service defaults to port `8081`. Set `REVIEWS_SERVICE_URL=http://localhost:8
 | DELETE | `/kitchens/{kitchenId}/reviews/{reviewId}` | Delete a review for the owner's kitchen |
 
 The main app derives the author or kitchen ID from the authenticated account. The service scopes updates and deletes to that ID. It returns field errors for invalid reviews and a 404 for reviews outside the requested scope.
+
+## Tests and coverage
+
+Run `mvn test` from the reviews-service project. The unit tests use mocked repositories. The HTTP API and persistence tests use an in-memory H2 database and require no MySQL credentials. Maven also generates a JaCoCo coverage report.
