@@ -2,6 +2,7 @@ package app.service;
 
 import app.exception.ReviewNotFoundException;
 import app.web.dto.CreateReviewRequest;
+import app.web.dto.KitchenRatingResponse;
 import app.web.dto.ReviewResponse;
 import app.model.Review;
 import app.repository.ReviewRepository;
@@ -83,6 +84,12 @@ public class ReviewService {
                 .map(this::toResponse)
                 .toList();
     }
+
+    @Transactional(readOnly = true)
+    public List<KitchenRatingResponse> getKitchenRatings() {
+        return reviewRepository.getKitchenRatings();
+    }
+
     private ReviewResponse toResponse(Review review) {
         return new ReviewResponse(
                 review.getId(),

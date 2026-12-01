@@ -2,6 +2,7 @@ package app.web;
 
 
 import app.web.dto.CreateReviewRequest;
+import app.web.dto.KitchenRatingResponse;
 import app.web.dto.ReviewResponse;
 import app.service.ReviewService;
 import app.web.dto.UpdateReviewRequest;
@@ -60,6 +61,11 @@ public class ReviewController {
             @PathVariable("reviewId") UUID reviewId
     ) {
         reviewService.deleteReviewByKitchen(kitchenId, reviewId);
+    }
+
+    @GetMapping("/reviews/ratings")
+    public List<KitchenRatingResponse> getKitchenRatings() {
+        return reviewService.getKitchenRatings();
     }
 
     @GetMapping("/users/{authorId}/reviews")
